@@ -1,38 +1,125 @@
-.App {
-  text-align: center;
-}
+/* ============================================
+   HPCL DASHBOARD - MAIN STYLES
+   ============================================ */
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+.dashboard {
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  background: linear-gradient(135deg, #0f172a 0%, #581c87 50%, #0f172a 100%);
+  padding: 2rem;
+  font-family: 'Segoe UI', system-ui, sans-serif;
 }
 
-.App-link {
-  color: #61dafb;
+.container { max-width: 1400px; margin: 0 auto; }
+
+/* Header */
+.header { text-align: center; margin-bottom: 2.5rem; }
+.header-badge {
+  display: inline-flex; align-items: center; gap: 0.75rem;
+  background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);
+  padding: 0.5rem 1.5rem; border-radius: 50px; margin-bottom: 1rem;
+}
+.header-badge span { color: #22d3ee; font-weight: 600; }
+.header-title { font-size: 3rem; font-weight: 900; color: white; margin-bottom: 0.5rem; }
+.gradient-text { background: linear-gradient(90deg, #22d3ee, #a855f7, #ec4899); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.header-subtitle { color: #94a3b8; font-size: 1.1rem; }
+
+/* KPI Cards */
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem; }
+.kpi-card {
+  position: relative; overflow: hidden; border-radius: 1.5rem;
+  padding: 1.5rem; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+  transition: all 0.5s ease; cursor: pointer;
+}
+.kpi-card:hover { transform: scale(1.05); }
+.kpi-bg-circle-1 { position: absolute; top: -4rem; right: -4rem; width: 8rem; height: 8rem; background: rgba(255,255,255,0.1); border-radius: 50%; }
+.kpi-bg-circle-2 { position: absolute; bottom: -3rem; left: -3rem; width: 6rem; height: 6rem; background: rgba(255,255,255,0.05); border-radius: 50%; }
+.kpi-content { position: relative; z-index: 10; }
+.kpi-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
+.kpi-icon-wrapper { padding: 0.75rem; background: rgba(255,255,255,0.2); border-radius: 1rem; backdrop-filter: blur(10px); }
+.kpi-title { color: rgba(255,255,255,0.8); font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+.kpi-value { font-size: 2.5rem; font-weight: 900; color: white; margin-bottom: 0.25rem; }
+.kpi-subvalue { color: rgba(255,255,255,0.6); font-size: 0.875rem; }
+.kpi-change { display: flex; align-items: center; margin-top: 0.75rem; font-size: 1.1rem; font-weight: 700; }
+.kpi-change.positive { color: #86efac; }
+.kpi-change.negative { color: #fca5a5; }
+
+/* Gradients */
+.gradient-red { background: linear-gradient(135deg, #f43f5e 0%, #ef4444 50%, #f97316 100%); }
+.gradient-green { background: linear-gradient(135deg, #22c55e 0%, #10b981 50%, #14b8a6 100%); }
+.gradient-blue { background: linear-gradient(135deg, #3b82f6 0%, #6366f1 50%, #8b5cf6 100%); }
+.gradient-purple { background: linear-gradient(135deg, #a855f7 0%, #d946ef 50%, #ec4899 100%); }
+
+/* Tabs */
+.tabs { display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; justify-content: center; }
+.tab-button {
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 1rem 2rem; border-radius: 1rem; border: none;
+  font-size: 1.1rem; font-weight: 700; cursor: pointer;
+  transition: all 0.5s ease;
+  background: rgba(255,255,255,0.8); color: #475569;
+  border: 2px solid #e2e8f0;
+}
+.tab-button:hover { background: white; box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+.tab-button.active {
+  background: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 50%, #6366f1 100%);
+  color: white; border-color: transparent;
+  box-shadow: 0 20px 40px rgba(139, 92, 246, 0.3);
+  transform: scale(1.05);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Content Area */
+.content-area {
+  background: rgba(255,255,255,0.95); backdrop-filter: blur(20px);
+  border-radius: 2rem; padding: 2rem;
+  box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+}
+.charts-container { display: flex; flex-direction: column; gap: 2rem; }
+.chart-card {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border-radius: 1.5rem; padding: 1.5rem;
+  box-shadow: inset 0 2px 10px rgba(0,0,0,0.05);
+}
+.chart-card.rose-bg { background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%); }
+.chart-card.green-bg { background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); }
+.chart-card.blue-bg { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); }
+.chart-title {
+  font-size: 1.25rem; font-weight: 700; color: #1e293b;
+  margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;
+}
+.dot { width: 12px; height: 12px; border-radius: 50%; }
+.dot.indigo { background: #6366f1; }
+.dot.cyan { background: #06b6d4; }
+.dot.green { background: #22c55e; }
+
+/* Tables */
+.table-container { overflow-x: auto; border-radius: 1rem; box-shadow: 0 10px 40px rgba(0,0,0,0.1); }
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th { padding: 1rem; text-align: left; color: white; font-weight: 700; }
+.data-table td { padding: 1rem; transition: background 0.3s; }
+.data-table tr:hover td { background: rgba(0,0,0,0.05); }
+.table-header-red { background: linear-gradient(90deg, #f43f5e 0%, #f97316 100%); }
+.table-header-green { background: linear-gradient(90deg, #22c55e 0%, #14b8a6 100%); }
+.table-header-blue { background: linear-gradient(90deg, #3b82f6 0%, #6366f1 100%); }
+.row-even-red { background: #fff1f2; }
+.row-even-green { background: #ecfdf5; }
+.row-even-blue { background: #eff6ff; }
+.row-odd { background: white; }
+.mono { font-family: monospace; color: #64748b; }
+.bold { font-weight: 600; color: #1e293b; }
+.right { text-align: right; color: #475569; }
+.text-green { color: #16a34a !important; }
+.text-red { color: #dc2626 !important; }
+
+/* Footer */
+.footer { margin-top: 2.5rem; text-align: center; }
+.footer p { color: #94a3b8; font-size: 0.875rem; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .dashboard { padding: 1rem; }
+  .header-title { font-size: 2rem; }
+  .kpi-value { font-size: 1.75rem; }
+  .tab-button { padding: 0.75rem 1.25rem; font-size: 0.9rem; }
 }
